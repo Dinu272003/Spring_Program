@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           https://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/util
+           https://www.springframework.org/schema/util/spring-util.xsd">
+
+<!--    <context:annotation-config/>-->
+
+    <!--    <bean  class="org.example.collectioncodes.Emp" name="emp1" init-method="init" destroy-method="destroy">-->
+<!--        <property name="name" value="Dinesh"/>-->
+<!--        <property name="lastName" value="Shrirame"/>-->
+<!--        <property name="address">-->
+<!--            <set>-->
+<!--                <value>Nanded</value>-->
+<!--                <value>Pune</value>-->
+<!--                <value>Mumbai</value>-->
+<!--                <value>Delhi</value>-->
+<!--            </set>-->
+<!--        </property>-->
+
+<!--        <property name="mobileNumber" >-->
+<!--            <list>-->
+<!--                <value> 123455744</value>-->
+<!--                <value>13823782378</value>-->
+<!--                <value>13823782378</value>-->
+<!--                <value>13823782378</value>-->
+<!--            </list>-->
+<!--            -->
+<!--        </property>-->
+<!--        <property name="course" >-->
+<!--            <map>-->
+<!--               <entry key="1" value="Java"/>-->
+<!--               <entry key="2" value="Python"/>-->
+<!--               <entry key="3" value="Data Science"/>-->
+<!--            </map>-->
+<!--        </property>-->
+<!--        -->
+<!--        -->
+<!--    </bean>-->
+
+<!--    DisposableBean And InitializingBean Interface Beans...-->
+<!--        <bean class="org.example.collectioncodes.ImplementsIntializeAndDisposaBean" name="interface">-->
+<!--            <constructor-arg name="name" value="Dinesh"/>-->
+<!--            <constructor-arg name="lastName" value="Shrirame"/>-->
+
+<!--        </bean>-->
+
+<!--    PostConstructor and PreDestroy Annotation Class Code-->
+
+    <util:list id="friend">
+        <value>Dinu</value>
+        <value>Danny</value>
+        <value>Avi</value>
+        <value>Raja</value>
+        <value>Abhi</value>
+    </util:list>
+
+    <util:map  map-class="java.util.HashMap" id="contact">
+        <entry key="1" value="Dinesh"/>
+        <entry key="2" value="Danny"/>
+        <entry key="3" value="Dinu"/>
+    </util:map>
+
+    <bean id="dinesh" class="org.example.collectioncodes.Dinesh">
+        <property name="friends" ref="friend"/>
+        <property name="firendContact" ref="contact"/>
+    </bean>
+
+
+    <!--    <bean class="org.example.collectioncodes.Pepsi" name="annotation">-->
+<!--        <constructor-arg name="id" value="1"/>-->
+<!--        <constructor-arg name="name" value="Dinesh"/>-->
+<!--    </bean>-->
+
+</beans>

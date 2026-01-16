@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xsi:schemaLocation="
+       http://www.springframework.org/schema/beans
+       https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean class="org.example.constructorinjection.Pesrson" name="person">
+        <constructor-arg  value="1"/>
+        <constructor-arg  value="Dinesh"/>
+        <constructor-arg  value="Shrirame"/>
+    </bean>
+
+<!--    Second object-->
+<!--    <bean class="org.example.constructorinjection.Pesrson" name="person1">-->
+<!--        <constructor-arg value="2"/>-->
+<!--        <constructor-arg value="Danny"/>-->
+<!--        <constructor-arg value="Shrirame"/>-->
+<!--    </bean>-->
+
+<!--    Ambiguity Problem-->
+    <bean class="org.example.constructorinjection.AmbigutyProblem"
+          name="ambiguity" init-method="init" destroy-method="destroy">
+        <constructor-arg name="a" value="12" index="1"/>
+        <constructor-arg name="b" value="23" />
+    </bean>
+
+</beans>
